@@ -1,0 +1,64 @@
+{
+    "name":  "apps-core-client-desktop-client-desktop",
+    "$schema":  "../../../../../node_modules/nx/schemas/project-schema.json",
+    "sourceRoot":  "apps/apps/core/client-desktop/client-desktop/src",
+    "projectType":  "application",
+    "targets":  {
+                    "build":  {
+                                  "executor":  "nx-electron:build",
+                                  "outputs":  [
+                                                  "{options.outputPath}"
+                                              ],
+                                  "options":  {
+                                                  "outputPath":  "dist/apps/apps/core/client-desktop/client-desktop",
+                                                  "main":  "apps/apps/core/client-desktop/client-desktop/src/main.ts",
+                                                  "tsConfig":  "apps/apps/core/client-desktop/client-desktop/tsconfig.app.json",
+                                                  "assets":  [
+                                                                 "apps/apps/core/client-desktop/client-desktop/src/assets"
+                                                             ]
+                                              },
+                                  "configurations":  {
+                                                         "production":  {
+                                                                            "optimization":  true,
+                                                                            "extractLicenses":  true,
+                                                                            "inspect":  false,
+                                                                            "fileReplacements":  [
+                                                                                                     {
+                                                                                                         "replace":  "apps/apps/core/client-desktop/client-desktop/src/environments/environment.ts",
+                                                                                                         "with":  "apps/apps/core/client-desktop/client-desktop/src/environments/environment.prod.ts"
+                                                                                                     }
+                                                                                                 ]
+                                                                        }
+                                                     }
+                              },
+                    "serve":  {
+                                  "executor":  "nx-electron:execute",
+                                  "options":  {
+                                                  "buildTarget":  "apps-core-client-desktop-client-desktop:build",
+                                                  "port":  4202
+                                              }
+                              },
+                    "package":  {
+                                    "executor":  "nx-electron:package",
+                                    "options":  {
+                                                    "name":  "apps-core-client-desktop-client-desktop",
+                                                    "frontendProject":  "client-web",
+                                                    "sourcePath":  "dist/apps",
+                                                    "outputPath":  "dist/packages",
+                                                    "prepackageOnly":  true
+                                                }
+                                },
+                    "make":  {
+                                 "executor":  "nx-electron:make",
+                                 "options":  {
+                                                 "name":  "apps-core-client-desktop-client-desktop",
+                                                 "frontendProject":  "client-web",
+                                                 "sourcePath":  "dist/apps",
+                                                 "outputPath":  "dist/executables"
+                                             }
+                             },
+                    "lint":  {
+                                 "command":  "eslint apps/apps/core/client-desktop/client-desktop/**/*.ts"
+                             }
+                }
+}

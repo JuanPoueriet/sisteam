@@ -1,0 +1,109 @@
+{
+    "name":  "landing",
+    "$schema":  "../../../node_modules/nx/schemas/project-schema.json",
+    "projectType":  "application",
+    "prefix":  "app",
+    "sourceRoot":  "apps/marketing/landing/src",
+    "tags":  [
+                 "scope:marketing type:app"
+             ],
+    "targets":  {
+                    "build":  {
+                                  "executor":  "@angular/build:application",
+                                  "outputs":  [
+                                                  "{options.outputPath}"
+                                              ],
+                                  "options":  {
+                                                  "outputPath":  "dist/apps/marketing/landing",
+                                                  "browser":  "apps/marketing/landing/src/main.ts",
+                                                  "polyfills":  [
+                                                                    "zone.js"
+                                                                ],
+                                                  "tsConfig":  "apps/marketing/landing/tsconfig.app.json",
+                                                  "inlineStyleLanguage":  "scss",
+                                                  "assets":  [
+                                                                 {
+                                                                     "glob":  "**/*",
+                                                                     "input":  "apps/marketing/landing/public"
+                                                                 }
+                                                             ],
+                                                  "styles":  [
+                                                                 "apps/marketing/landing/src/styles.scss"
+                                                             ],
+                                                  "server":  "apps/marketing/landing/src/main.server.ts",
+                                                  "ssr":  {
+                                                              "entry":  "apps/marketing/landing/src/server.ts"
+                                                          },
+                                                  "outputMode":  "server"
+                                              },
+                                  "configurations":  {
+                                                         "production":  {
+                                                                            "budgets":  [
+                                                                                            {
+                                                                                                "type":  "initial",
+                                                                                                "maximumWarning":  "500kb",
+                                                                                                "maximumError":  "1mb"
+                                                                                            },
+                                                                                            {
+                                                                                                "type":  "anyComponentStyle",
+                                                                                                "maximumWarning":  "4kb",
+                                                                                                "maximumError":  "8kb"
+                                                                                            }
+                                                                                        ],
+                                                                            "outputHashing":  "all"
+                                                                        },
+                                                         "development":  {
+                                                                             "optimization":  false,
+                                                                             "extractLicenses":  false,
+                                                                             "sourceMap":  true
+                                                                         }
+                                                     },
+                                  "defaultConfiguration":  "production"
+                              },
+                    "serve":  {
+                                  "continuous":  true,
+                                  "executor":  "@angular/build:dev-server",
+                                  "configurations":  {
+                                                         "production":  {
+                                                                            "buildTarget":  "landing:build:production"
+                                                                        },
+                                                         "development":  {
+                                                                             "buildTarget":  "landing:build:development"
+                                                                         }
+                                                     },
+                                  "defaultConfiguration":  "development",
+                                  "options":  {
+
+                                              }
+                              },
+                    "extract-i18n":  {
+                                         "executor":  "@angular/build:extract-i18n",
+                                         "options":  {
+                                                         "buildTarget":  "landing:build"
+                                                     }
+                                     },
+                    "lint":  {
+                                 "executor":  "@nx/eslint:lint"
+                             },
+                    "test":  {
+                                 "executor":  "@nx/jest:jest",
+                                 "outputs":  [
+                                                 "{workspaceRoot}/coverage/{projectRoot}"
+                                             ],
+                                 "options":  {
+                                                 "jestConfig":  "apps/marketing/landing/jest.config.cts",
+                                                 "tsConfig":  "apps/marketing/landing/tsconfig.spec.json"
+                                             }
+                             },
+                    "serve-static":  {
+                                         "continuous":  true,
+                                         "executor":  "@nx/web:file-server",
+                                         "options":  {
+                                                         "buildTarget":  "landing:build",
+                                                         "port":  4200,
+                                                         "staticFilePath":  "dist/apps/marketing/landing/browser",
+                                                         "spa":  true
+                                                     }
+                                     }
+                }
+}
