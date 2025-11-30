@@ -1,7 +1,7 @@
 
 import { Controller, Get, UseGuards } from '@nestjs/common';
-import { JwtAuthGuard } from '../auth/guards/jwt/jwt.guard';
-import { BalanceUpdateService } from '../chart-of-accounts/balance-update.service';
+import { JwtAuthGuard } from '@virteex/shared/util-auth';
+import { BalanceUpdateService } from '@virteex/accounting/api/feature';
 
 @Controller('health')
 export class HealthController {

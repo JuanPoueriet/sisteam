@@ -1,8 +1,8 @@
 import { Controller, Get, Post, Param, Body, UseGuards, ParseUUIDPipe } from '@nestjs/common';
 import { NotificationsService } from './notifications.service';
 
-import { CurrentUser } from '../auth/decorators/current-user.decorator';
-import { JwtAuthGuard } from '../auth/guards/jwt/jwt.guard';
+import { CurrentUser } from '@virteex/shared/util-auth';
+import { JwtAuthGuard } from '@virteex/shared/util-auth';
 import { User } from '../users/entities/user.entity/user.entity';
 
 

@@ -3,7 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Notification } from './entities/notification.entity';
 import { PushNotificationsService } from '../push-notifications/push-notifications.service';
-import { EventsGateway } from '../websockets/events.gateway';
+import { EventsGateway } from '@virteex/shared/api-websockets';
 import { PushSubscription } from '../push-notifications/entities/push-subscription.entity';
 
 @Injectable()

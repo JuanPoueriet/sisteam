@@ -6,7 +6,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { LucideAngularModule, Plus, Edit, Trash, Copy, X } from 'lucide-angular';
 
 import { RolesService, Role, CreateRoleDto, UpdateRoleDto } from '../../../core/api/roles.service';
-import { NotificationService } from '../../../core/services/notification';
+import { NotificationService } from '@virteex/shared/util-core-client';
 import { HasPermissionDirective } from '../../../shared/directives/has-permission.directive';
 
 interface PermissionGroup {

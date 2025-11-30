@@ -6,10 +6,10 @@ import { FixedAsset, FixedAssetStatus } from './entities/fixed-asset.entity';
 import { CreateFixedAssetDto } from './dto/create-fixed-asset.dto';
 import { UpdateFixedAssetDto } from './dto/update-fixed-asset.dto';
 import { DisposeAssetDto } from './dto/dispose-asset.dto';
-import { JournalEntriesService } from '../journal-entries/journal-entries.service';
-import { Journal } from '../journal-entries/entities/journal.entity';
-import { Ledger } from '../accounting/entities/ledger.entity';
-import { CreateJournalEntryDto } from '../journal-entries/dto/create-journal-entry.dto';
+import { JournalEntriesService } from '@virteex/accounting/api/feature';
+import { Journal } from '@virteex/accounting/api/domain';
+import { Ledger } from '@virteex/accounting/api/domain';
+import { CreateJournalEntryDto } from '@virteex/accounting/shared/domain';
 
 @Injectable()
 export class FixedAssetsService {

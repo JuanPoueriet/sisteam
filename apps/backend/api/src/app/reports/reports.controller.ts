@@ -1,13 +1,13 @@
 
 import { Controller, Get, UseGuards, Post, Body, Query } from '@nestjs/common';
 import { ReportsService } from './reports.service';
-import { JwtAuthGuard } from '../auth/guards/jwt/jwt.guard';
+import { JwtAuthGuard } from '@virteex/shared/util-auth';
 import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
-import { CurrentUser } from '../auth/decorators/current-user.decorator';
+import { CurrentUser } from '@virteex/shared/util-auth';
 import { User } from '../users/entities/user.entity/user.entity';
 import { GenerateReportDto } from './dto/generate-report.dto';
-import { GeneralLedgerReportDto } from '../journal-entries/dto/general-ledger-report.dto';
-import { JournalReportDto } from '../journal-entries/dto/journal-report.dto';
+import { GeneralLedgerReportDto } from '@virteex/accounting/shared/domain';
+import { JournalReportDto } from '@virteex/accounting/shared/domain';
 import { AgingReportDto } from './dto/aging-report.dto';
 
 @ApiTags('Reports')

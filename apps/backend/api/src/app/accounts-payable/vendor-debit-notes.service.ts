@@ -11,12 +11,12 @@ import { Repository, DataSource } from 'typeorm';
 import { VendorDebitNote } from './entities/vendor-debit-note.entity';
 import { CreateVendorDebitNoteDto } from './dto/create-vendor-debit-note.dto';
 import { VendorBill, VendorBillStatus } from './entities/vendor-bill.entity';
-import { JournalEntriesService } from '../journal-entries/journal-entries.service';
+import { JournalEntriesService } from '@virteex/accounting/api/feature';
 import { OrganizationSettings } from '../organizations/entities/organization-settings.entity';
 import { UpdateVendorDebitNoteDto } from './dto/update-vendor-debit-note.dto';
-import { Journal } from '../journal-entries/entities/journal.entity';
-import { Ledger } from '../accounting/entities/ledger.entity';
-import { CreateJournalEntryDto } from '../journal-entries/dto/create-journal-entry.dto';
+import { Journal } from '@virteex/accounting/api/domain';
+import { Ledger } from '@virteex/accounting/api/domain';
+import { CreateJournalEntryDto } from '@virteex/accounting/shared/domain';
 
 @Injectable()
 export class VendorDebitNotesService {

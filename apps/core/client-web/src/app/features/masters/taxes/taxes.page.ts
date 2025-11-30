@@ -4,7 +4,7 @@ import { RouterLink } from '@angular/router';
 import { LucideAngularModule, PlusCircle, Filter, MoreHorizontal, Trash2 } from 'lucide-angular';
 import { Tax } from '../../../core/models/tax.model';
 import { TaxesService } from '../../../core/api/taxes.service';
-import { NotificationService } from '../../../core/services/notification';
+import { NotificationService } from '@virteex/shared/util-core-client';
 import { HasPermissionDirective } from '../../../shared/directives/has-permission.directive';
 
 @Component({

@@ -4,7 +4,7 @@ import { Router, RouterLink } from '@angular/router';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { LucideAngularModule, Save } from 'lucide-angular';
 import { SuppliersService, CreateSupplierDto, UpdateSupplierDto } from '../../../../core/api/suppliers.service';
-import { NotificationService } from '../../../../core/services/notification';
+import { NotificationService } from '@virteex/shared/util-core-client';
 
 @Component({
   selector: 'app-supplier-form-page',

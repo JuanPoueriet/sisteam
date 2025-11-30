@@ -6,12 +6,12 @@ import { ReconciliationService } from './reconciliation.service';
 import { BankStatement } from './entities/bank-statement.entity';
 import { BankTransaction } from './entities/bank-transaction.entity';
 import { CsvParserService } from './parsers/csv-parser.service';
-import { Account } from '../chart-of-accounts/entities/account.entity';
+import { Account } from '@virteex/accounting/api/domain';
 import { AuthModule } from '../auth/auth.module';
-import { JournalEntryLine } from '../journal-entries/entities/journal-entry-line.entity';
+import { JournalEntryLine } from '@virteex/accounting/api/domain';
 import { ReconciliationRule } from './entities/reconciliation-rule.entity';
 
-import { JournalEntriesModule } from '../journal-entries/journal-entries.module';
+import { AccountingFeatureModule } from '@virteex/accounting/api/feature';
 
 @Module({
   imports: [
@@ -23,7 +23,7 @@ import { JournalEntriesModule } from '../journal-entries/journal-entries.module'
       ReconciliationRule,
     ]),
     AuthModule,
-    JournalEntriesModule,
+    AccountingFeatureModule,
   ],
   controllers: [ReconciliationController],
   providers: [ReconciliationService, CsvParserService],

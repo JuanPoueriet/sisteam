@@ -3,9 +3,9 @@ import { Controller, Post, UseInterceptors, UploadedFile, ParseFilePipe, MaxFile
 import { FileInterceptor } from '@nestjs/platform-express';
 import { ReconciliationService } from './reconciliation.service';
 import { UploadStatementDto } from './dto/upload-statement.dto';
-import { CurrentUser } from '../auth/decorators/current-user.decorator';
+import { CurrentUser } from '@virteex/shared/util-auth';
 import type { JwtPayload } from '../auth/interfaces/jwt-payload.interface';
-import { JwtAuthGuard } from '../auth/guards/jwt/jwt.guard';
+import { JwtAuthGuard } from '@virteex/shared/util-auth';
 
 @Controller('reconciliation')
 @UseGuards(JwtAuthGuard)

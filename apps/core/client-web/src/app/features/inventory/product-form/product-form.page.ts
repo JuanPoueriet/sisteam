@@ -4,7 +4,7 @@ import { Router, RouterLink } from '@angular/router';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { LucideAngularModule, Save, Image } from 'lucide-angular';
 import { InventoryService, CreateProductDto, UpdateProductDto } from '../../../core/api/inventory.service';
-import { NotificationService } from '../../../core/services/notification';
+import { NotificationService } from '@virteex/shared/util-core-client';
 import { Product } from '../../../core/models/product.model';
 import { HasPermissionDirective } from '../../../shared/directives/has-permission.directive';
 

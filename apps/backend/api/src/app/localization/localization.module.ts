@@ -6,7 +6,7 @@ import { LocalizationService } from './services/localization.service';
 import { LocalizationAdminController } from './controllers/localization-admin.controller';
 import { FiscalRegion } from './entities/fiscal-region.entity';
 import { TaxScheme } from './entities/tax-scheme.entity';
-import { ChartOfAccountsModule } from '../chart-of-accounts/chart-of-accounts.module';
+import { AccountingFeatureModule } from '@virteex/accounting/api/feature';
 import { TaxesModule } from '../taxes/taxes.module';
 import { LocalizationTemplate } from './entities/localization-template.entity';
 import { CoaTemplate } from './entities/coa-template.entity';
@@ -33,7 +33,7 @@ import { LocalizationController } from './controllers/localization.controller';
     BullModule.registerQueue({
       name: 'localization',
     }),
-    forwardRef(() => ChartOfAccountsModule),
+    forwardRef(() => AccountingFeatureModule),
     TaxesModule,
     SharedModule,
   ],

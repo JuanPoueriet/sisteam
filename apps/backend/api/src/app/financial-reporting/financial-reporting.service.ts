@@ -2,12 +2,12 @@
 import { Injectable, BadRequestException, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository, In, DataSource, LessThanOrEqual } from 'typeorm';
-import { Account, AccountType, AccountCategory } from '../chart-of-accounts/entities/account.entity';
-import { JournalEntryLine } from '../journal-entries/entities/journal-entry-line.entity';
+import { Account, AccountType, AccountCategory } from '@virteex/accounting/api/domain';
+import { JournalEntryLine } from '@virteex/accounting/api/domain';
 import { OrganizationSettings } from '../organizations/entities/organization-settings.entity';
 import { MonthlyAccountBalance } from '../reporting/entities/monthly-account-balance.entity';
 import { subDays } from 'date-fns';
-import { Ledger } from '../accounting/entities/ledger.entity';
+import { Ledger } from '@virteex/accounting/api/domain';
 
 export type DimensionFilters = Record<string, string>;
 

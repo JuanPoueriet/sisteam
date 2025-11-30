@@ -5,9 +5,9 @@ import { BudgetsService } from './budgets.service';
 import { BudgetsController } from './budgets.controller';
 import { Budget } from './entities/budget.entity';
 import { BudgetLine } from './entities/budget-line.entity';
-import { JournalEntriesModule } from '../journal-entries/journal-entries.module';
+import { AccountingFeatureModule } from '@virteex/accounting/api/feature';
 import { BudgetControlService } from './budget-control.service';
-import { JournalEntryLine } from '../journal-entries/entities/journal-entry-line.entity';
+import { JournalEntryLine } from '@virteex/accounting/api/domain';
 import { AuthModule } from '../auth/auth.module';
 
 @Module({
@@ -17,7 +17,7 @@ import { AuthModule } from '../auth/auth.module';
       BudgetLine, 
       JournalEntryLine
     ]),
-    JournalEntriesModule,
+    AccountingFeatureModule,
     AuthModule,
   ],
   controllers: [BudgetsController],

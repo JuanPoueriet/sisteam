@@ -1,12 +1,12 @@
 
 import { Injectable, BadRequestException } from '@nestjs/common';
 import { DataSource } from 'typeorm';
-import { JournalEntriesService } from '../journal-entries/journal-entries.service';
+import { JournalEntriesService } from '@virteex/accounting/api/feature';
 import { BankTransfer } from './entities/bank-transfer.entity';
 import { CreateBankTransferDto } from './dto/create-bank-transfer.dto';
-import { Journal } from '../journal-entries/entities/journal.entity';
-import { Ledger } from '../accounting/entities/ledger.entity';
-import { CreateJournalEntryDto } from '../journal-entries/dto/create-journal-entry.dto';
+import { Journal } from '@virteex/accounting/api/domain';
+import { Ledger } from '@virteex/accounting/api/domain';
+import { CreateJournalEntryDto } from '@virteex/accounting/shared/domain';
 
 @Injectable()
 export class TreasuryService {

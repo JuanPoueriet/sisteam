@@ -11,9 +11,10 @@ import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 import { APP_ROUTES } from './app.routes';
 import { RECAPTCHA_SETTINGS, RECAPTCHA_V3_SITE_KEY, RecaptchaSettings, RecaptchaV3Module } from 'ng-recaptcha-19';
 import { environment } from '../environments/environment';
-import { ThemeService } from './core/services/theme';
+import { ThemeService } from '@virteex/shared/util-core-client';
 import { authInterceptor } from './core/interceptors/auth.interceptor';
 import { provideServiceWorker } from '@angular/service-worker';
+import { ACCOUNTING_ENVIRONMENT } from '@virteex/accounting/shared/util-env';
 
 const CORE_PROVIDERS = [
   provideBrowserGlobalErrorListeners(),
@@ -79,6 +80,7 @@ export const appConfig: ApplicationConfig = {
     ...CHARTS_PROVIDERS,
     ...I18N_PROVIDERS,
     ...RECAPTCHA_PROVIDERS,
+    { provide: ACCOUNTING_ENVIRONMENT, useValue: environment },
     provideHttpClient(withInterceptors([authInterceptor]), withFetch()), provideServiceWorker('ngsw-worker.js', {
             enabled: !isDevMode(),
             registrationStrategy: 'registerWhenStable:30000'

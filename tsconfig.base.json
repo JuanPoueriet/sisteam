@@ -14,7 +14,23 @@
     "skipLibCheck": true,
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
-    "paths": {}
+    "paths": {
+      "@virteex/accounting/shared/domain": ["libs/accounting/shared/domain/src/index.ts"],
+      "@virteex/accounting/api/domain": ["libs/accounting/api/domain/src/index.ts"],
+      "@virteex/accounting/api/feature": ["libs/accounting/api/feature/src/index.ts"],
+      "@virteex/accounting/client/data-access": ["libs/accounting/client/data-access/src/index.ts"],
+      "@virteex/accounting/client/feature-chart-of-accounts": [
+        "libs/accounting/client/feature-chart-of-accounts/src/index.ts"
+      ],
+      "@virteex/accounting/client/feature-journal-entries": [
+        "libs/accounting/client/feature-journal-entries/src/index.ts"
+      ],
+      "@virteex/accounting/client/feature-reporting": ["libs/accounting/client/feature-reporting/src/index.ts"],
+      "@virteex/accounting/shared/util-env": ["libs/accounting/shared/util-env/src/index.ts"],
+      "@virteex/shared/util-auth": ["libs/shared/util-auth/src/index.ts"],
+      "@virteex/shared/util-core-client": ["libs/shared/util-core-client/src/index.ts"],
+      "@virteex/shared/api-websockets": ["libs/shared/api-websockets/src/index.ts"]
+    }
   },
   "exclude": ["node_modules", "tmp"]
 }

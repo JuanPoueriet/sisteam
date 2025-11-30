@@ -9,7 +9,7 @@ import { UsersService } from './users.service';
 import { UsersController } from './users.controller';
 import { MailModule } from '../mail/mail.module';
 import { RolesModule } from '../roles/roles.module';
-import { WebsocketsModule } from '../websockets/websockets.module';
+import { WebsocketsModule } from '@virteex/shared/api-websockets';
 
 @Module({
   imports: [

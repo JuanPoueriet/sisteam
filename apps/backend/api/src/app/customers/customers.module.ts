@@ -10,7 +10,7 @@ import { CustomerPaymentLine } from './entities/customer-payment-line.entity';
 import { CustomerPaymentsController } from './customer-payments.controller';
 import { CustomerPaymentsService } from './customer-payments.service';
 import { InvoicesModule } from '../invoices/invoices.module';
-import { JournalEntriesModule } from '../journal-entries/journal-entries.module';
+import { AccountingFeatureModule } from '@virteex/accounting/api/feature';
 import { OrganizationSettings } from '../organizations/entities/organization-settings.entity';
 import { Invoice } from '../invoices/entities/invoice.entity';
 import { CustomerContact } from './entities/customer-contact.entity';
@@ -35,7 +35,7 @@ import { CustomerGroupsService } from './customer-groups.service';
     ]),
     AuthModule,
     forwardRef(() => InvoicesModule),
-    JournalEntriesModule,
+    AccountingFeatureModule,
   ],
   controllers: [
     CustomersController,

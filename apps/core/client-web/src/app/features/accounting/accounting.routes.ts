@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { AccountingLayout } from './layout/accounting.layout';
+import { AccountingLayout } from '@virteex/accounting/client/feature-chart-of-accounts';
 
 export const ACCOUNTING_ROUTES: Routes = [
   {
@@ -10,39 +10,39 @@ export const ACCOUNTING_ROUTES: Routes = [
         path: 'chart-of-accounts',
         title: 'Chart of Accounts',
         loadComponent: () =>
-          import('./chart-of-accounts/chart-of-accounts.page').then(
+          import('@virteex/accounting/client/feature-chart-of-accounts').then(
             (m) => m.ChartOfAccountsPage
           ),
       },
       {
         path: 'ledgers',
         loadComponent: () =>
-          import('./ledger-list/ledger-list.page').then(
+          import('@virteex/accounting/client/feature-reporting').then(
             (m) => m.LedgerListPage
           ),
         title: 'Libros Contables',
       },
       {
-        path: 'journals', // <- NUEVA RUTA
+        path: 'journals',
         title: 'Journals',
         loadComponent: () =>
-          import('./journal-list/journal-list.page').then(
+          import('@virteex/accounting/client/feature-journal-entries').then(
             (m) => m.JournalListPage
           ),
       },
       {
-        path: 'journals/new', // <- NUEVA RUTA
+        path: 'journals/new',
         title: 'New Journal',
         loadComponent: () =>
-          import('./journal-form/journal-form.page').then(
+          import('@virteex/accounting/client/feature-journal-entries').then(
             (m) => m.JournalFormPage
           ),
       },
       {
-        path: 'general-ledger/new', // Nueva ruta
+        path: 'general-ledger/new',
         title: 'New General Ledger',
         loadComponent: () =>
-          import('./ledger-form/app-ledger-form-page').then(
+          import('@virteex/accounting/client/feature-reporting').then(
             (m) => m.LedgerFormPage
           ),
       },
@@ -50,7 +50,7 @@ export const ACCOUNTING_ROUTES: Routes = [
         path: 'journal-entries',
         title: 'Journal Entries',
         loadComponent: () =>
-          import('./journal-entries/journal-entries.page').then(
+          import('@virteex/accounting/client/feature-journal-entries').then(
             (m) => m.JournalEntriesPage
           ),
       },
@@ -58,7 +58,7 @@ export const ACCOUNTING_ROUTES: Routes = [
         path: 'daily-journal',
         title: 'Daily Journal',
         loadComponent: () =>
-          import('./daily-journal/daily-journal.page').then(
+          import('@virteex/accounting/client/feature-journal-entries').then(
             (m) => m.DailyJournalPage
           ),
       },
@@ -66,7 +66,7 @@ export const ACCOUNTING_ROUTES: Routes = [
         path: 'general-ledger',
         title: 'General Ledger',
         loadComponent: () =>
-          import('./general-ledger/general-ledger.page').then(
+          import('@virteex/accounting/client/feature-reporting').then(
             (m) => m.GeneralLedgerPage
           ),
       },
@@ -74,26 +74,24 @@ export const ACCOUNTING_ROUTES: Routes = [
         path: 'periods',
         title: 'Accounting Periods',
         loadComponent: () =>
-          import('./periods/periods.page').then((m) => m.PeriodsPage),
+          import('@virteex/accounting/client/feature-journal-entries').then((m) => m.PeriodsPage),
       },
       {
         path: 'closing',
         loadChildren: () =>
-          import('./closing/closing.routes').then((m) => m.CLOSING_ROUTES),
+          import('@virteex/accounting/client/feature-reporting').then((m) => m.CLOSING_ROUTES),
       },
       {
         path: 'reconciliation',
         title: 'Account Reconciliation',
         loadComponent: () =>
-          import(
-            './reconciliation/account-reconciliation/account-reconciliation.page'
-          ).then((m) => m.AccountReconciliationPage),
+          import('@virteex/accounting/client/feature-journal-entries').then((m) => m.AccountReconciliationPage),
       },
       {
         path: 'subsidiary-ledgers',
         title: 'Subsidiary Ledgers',
         loadComponent: () =>
-          import('./subsidiary-ledgers/subsidiary-ledgers.page').then(
+          import('@virteex/accounting/client/feature-reporting').then(
             (m) => m.SubsidiaryLedgersPage
           ),
       },
@@ -101,7 +99,7 @@ export const ACCOUNTING_ROUTES: Routes = [
         path: 'variance-analysis',
         title: 'Variance Analysis',
         loadComponent: () =>
-          import('./variance-analysis/variance-analysis.page').then(
+          import('@virteex/accounting/client/feature-reporting').then(
             (m) => m.VarianceAnalysisPage
           ),
       },
@@ -109,7 +107,7 @@ export const ACCOUNTING_ROUTES: Routes = [
         path: 'chart-of-accounts/new',
         title: 'New Account',
         loadComponent: () =>
-          import('./account-form/account-form.page').then(
+          import('@virteex/accounting/client/feature-chart-of-accounts').then(
             (m) => m.AccountFormPage
           ),
       },
@@ -117,15 +115,15 @@ export const ACCOUNTING_ROUTES: Routes = [
         path: 'chart-of-accounts/:id/edit',
         title: 'Edit Account',
         loadComponent: () =>
-          import('./account-form/account-form.page').then(
+          import('@virteex/accounting/client/feature-chart-of-accounts').then(
             (m) => m.AccountFormPage
           ),
       },
       {
-        path: 'journal-entries/new', // <- NUEVA RUTA
+        path: 'journal-entries/new',
         title: 'New Journal Entry',
         loadComponent: () =>
-          import('./journal-entry-form/journal-entry-form.page').then(
+          import('@virteex/accounting/client/feature-journal-entries').then(
             (m) => m.JournalEntryFormPage
           ),
       },
@@ -133,15 +131,15 @@ export const ACCOUNTING_ROUTES: Routes = [
         path: 'journal-entries/import',
         title: 'Import Journal Entries',
         loadComponent: () =>
-          import('./journal-entries/import/import.page').then(
+          import('@virteex/accounting/client/feature-journal-entries').then(
             (m) => m.JournalEntryImportPage
           ),
       },
       {
-        path: 'journal-entries/:id/edit', // <- NUEVA RUTA
+        path: 'journal-entries/:id/edit',
         title: 'Edit Journal Entry',
         loadComponent: () =>
-          import('./journal-entry-form/journal-entry-form.page').then(
+          import('@virteex/accounting/client/feature-journal-entries').then(
             (m) => m.JournalEntryFormPage
           ),
       },
@@ -149,7 +147,7 @@ export const ACCOUNTING_ROUTES: Routes = [
       {
         path: 'general-ledger/:accountId',
         loadComponent: () =>
-          import('./general-ledger/general-ledger.page').then(
+          import('@virteex/accounting/client/feature-reporting').then(
             (m) => m.GeneralLedgerPage
           ),
       },

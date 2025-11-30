@@ -12,11 +12,11 @@ import {
 } from '@nestjs/common';
 import { InvoicesService } from './invoices.service';
 import { CreateInvoiceDto } from './dto/create-invoice.dto';
-import { JwtAuthGuard } from '../auth/guards/jwt/jwt.guard';
-import { CurrentUser } from '../auth/decorators/current-user.decorator';
+import { JwtAuthGuard } from '@virteex/shared/util-auth';
+import { CurrentUser } from '@virteex/shared/util-auth';
 import { User } from '../users/entities/user.entity/user.entity';
 import type { Response } from 'express';
-import { PeriodLockGuard } from '../accounting/guards/period-lock.guard';
+import { PeriodLockGuard } from '@virteex/accounting/api/feature';
 import { HasPermission } from '../auth/decorators/permissions.decorator';
 import { PERMISSIONS } from '../shared/permissions';
 

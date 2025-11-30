@@ -4,13 +4,13 @@ import { Injectable, Logger, BadRequestException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository, DataSource, EntityManager } from 'typeorm';
 import { FixedAsset, FixedAssetStatus } from './entities/fixed-asset.entity';
-import { JournalEntriesService } from '../journal-entries/journal-entries.service';
+import { JournalEntriesService } from '@virteex/accounting/api/feature';
 import { OrganizationSettings } from '../organizations/entities/organization-settings.entity';
-import { Journal } from '../journal-entries/entities/journal.entity';
+import { Journal } from '@virteex/accounting/api/domain';
 import { Cron, CronExpression } from '@nestjs/schedule';
 import { Organization } from '../organizations/entities/organization.entity';
-import { Ledger } from '../accounting/entities/ledger.entity';
-import { CreateJournalEntryDto } from '../journal-entries/dto/create-journal-entry.dto';
+import { Ledger } from '@virteex/accounting/api/domain';
+import { CreateJournalEntryDto } from '@virteex/accounting/shared/domain';
 
 @Injectable()
 export class DepreciationService {

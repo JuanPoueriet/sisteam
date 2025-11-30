@@ -1,5 +1,4 @@
 
-
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import * as Joi from 'joi';
@@ -10,19 +9,15 @@ import { APP_GUARD } from '@nestjs/core';
 import { GoogleRecaptchaModule } from '@nestlab/google-recaptcha';
 import { ScheduleModule } from '@nestjs/schedule';
 
-
 import { CacheModule } from './cache/cache.module';
-
 
 import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './users/users.module';
 
-import { JournalEntriesModule } from './journal-entries/journal-entries.module';
-import { AccountingModule } from './accounting/accounting.module';
+import { AccountingFeatureModule } from '@virteex/accounting/api/feature';
 import { ConsolidationModule } from './consolidation/consolidation.module';
 import { OrganizationsModule } from './organizations/organizations.module';
 import { SharedModule } from './shared/shared.module';
-import { ChartOfAccountsModule } from './chart-of-accounts/chart-of-accounts.module';
 import { RolesModule } from './roles/roles.module';
 import { InvoicesModule } from './invoices/invoices.module';
 import { InventoryModule } from './inventory/inventory.module';
@@ -51,7 +46,6 @@ import { NotificationsModule } from './notifications/notifications.module';
 import { PushNotificationsModule } from './push-notifications/push-notifications.module';
 import { BiModule } from './bi/bi.module';
 
-
 const envValidation = Joi.object({
   NODE_ENV: Joi.string()
     .valid('development', 'test', 'production')
@@ -69,12 +63,10 @@ const envValidation = Joi.object({
 
   RECAPTCHA_V3_SECRET_KEY: Joi.string().required(),
 
-
   AWS_S3_BUCKET_NAME: Joi.string().required(),
   AWS_REGION: Joi.string().required(),
   AWS_ACCESS_KEY_ID: Joi.string().required(),
   AWS_SECRET_ACCESS_KEY: Joi.string().required(),
-
 });
 
 @Module({
@@ -85,12 +77,10 @@ const envValidation = Joi.object({
       validationSchema: envValidation,
     }),
 
-
     CacheModule,
     EventEmitterModule.forRoot(),
     ScheduleModule.forRoot(),
     TypeOrmModule.forRootAsync({
-
       inject: [ConfigService],
       useFactory: (config: ConfigService): TypeOrmModuleOptions => ({
         type: 'postgres',
@@ -115,12 +105,10 @@ const envValidation = Joi.object({
       skipIf: process.env.NODE_ENV !== 'production',
     }),
 
-
     AuthModule,
     UsersModule,
     OrganizationsModule,
     SharedModule,
-    ChartOfAccountsModule,
     RolesModule,
     InvoicesModule,
     InventoryModule,
@@ -129,7 +117,6 @@ const envValidation = Joi.object({
     PriceListsModule,
     CurrenciesModule,
     TaxesModule,
-    JournalEntriesModule,
     DashboardModule,
     ReconciliationModule,
     AccountsPayableModule,
@@ -140,7 +127,7 @@ const envValidation = Joi.object({
     WebsocketsModule,
     AuditModule,
     ComplianceModule,
-    AccountingModule,
+    AccountingFeatureModule,
     ConsolidationModule,
     QueuesModule,
     HealthModule, 

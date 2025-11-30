@@ -2,14 +2,14 @@
 import { Injectable, Logger, BadRequestException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { LessThanOrEqual, Not, Repository, DataSource, In, EntityManager } from 'typeorm';
-import { Account } from '../chart-of-accounts/entities/account.entity';
-import { AccountBalance } from '../chart-of-accounts/entities/account-balance.entity';
+import { Account } from '@virteex/accounting/api/domain';
+import { AccountBalance } from '@virteex/accounting/api/domain';
 import { ExchangeRate } from '../currencies/entities/exchange-rate.entity';
-import { JournalEntriesService } from '../journal-entries/journal-entries.service';
+import { JournalEntriesService } from '@virteex/accounting/api/feature';
 import { OrganizationSettings } from '../organizations/entities/organization-settings.entity';
-import { CreateJournalEntryDto, CreateJournalEntryLineDto } from '../journal-entries/dto/create-journal-entry.dto';
-import { Journal } from '../journal-entries/entities/journal.entity';
-import { Ledger } from '../accounting/entities/ledger.entity';
+import { CreateJournalEntryDto, CreateJournalEntryLineDto } from '@virteex/accounting/shared/domain';
+import { Journal } from '@virteex/accounting/api/domain';
+import { Ledger } from '@virteex/accounting/api/domain';
 
 @Injectable()
 export class CurrencyRevaluationService {

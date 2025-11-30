@@ -55,9 +55,9 @@ import { CustomersModule } from '../customers/customers.module';
 import { InventoryModule } from '../inventory/inventory.module';
 import { TaxesModule } from '../taxes/taxes.module';
 import { ComplianceModule } from '../compliance/compliance.module';
-import { AccountingModule } from '../accounting/accounting.module';
-import { AccountingPeriod } from '../accounting/entities/accounting-period.entity';
-import { AccountPeriodLock } from '../accounting/entities/account-period-lock.entity';
+import { AccountingFeatureModule } from '@virteex/accounting/api/feature';
+import { AccountingPeriod } from '@virteex/accounting/api/domain';
+import { AccountPeriodLock } from '@virteex/accounting/api/domain';
 import { Organization } from '../organizations/entities/organization.entity';
 import { OrganizationSettings } from '../organizations/entities/organization-settings.entity';
 import { ExchangeRate } from '../currencies/entities/exchange-rate.entity';
@@ -80,7 +80,7 @@ import { SharedModule } from '../shared/shared.module';
     InventoryModule,
     TaxesModule,
     ComplianceModule,
-    AccountingModule,
+    AccountingFeatureModule,
     forwardRef(() => SharedModule),
   ],
   controllers: [InvoicesController],

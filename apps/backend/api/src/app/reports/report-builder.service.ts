@@ -8,7 +8,7 @@ import {
   ReportColumnDefinition,
 } from './dto/report-builder.dto';
 import { FinancialReportingService } from '../financial-reporting/financial-reporting.service';
-import { Account } from '../chart-of-accounts/entities/account.entity';
+import { Account } from '@virteex/accounting/api/domain';
 
 
 interface ReportCell {

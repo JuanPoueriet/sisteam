@@ -2,7 +2,7 @@
 import { Module } from '@nestjs/common';
 import { DashboardService } from './dashboard.service';
 import { DashboardController } from './dashboard.controller';
-import { ChartOfAccountsModule } from '../chart-of-accounts/chart-of-accounts.module';
+import { AccountingFeatureModule } from '@virteex/accounting/api/feature';
 import { InventoryModule } from '../inventory/inventory.module';
 import { AuthModule } from '../auth/auth.module';
 import { CacheModule } from '@nestjs/cache-manager';
@@ -15,7 +15,7 @@ import { Organization } from '../organizations/entities/organization.entity';
   imports: [
     CacheModule.register(),
     AuthModule,
-    ChartOfAccountsModule,
+    AccountingFeatureModule,
     InventoryModule,
     FinancialReportingModule,
     TypeOrmModule.forFeature([Organization]),

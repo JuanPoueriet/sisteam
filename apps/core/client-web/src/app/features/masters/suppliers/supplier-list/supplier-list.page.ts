@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { LucideAngularModule, PlusCircle, Filter, MoreHorizontal } from 'lucide-angular';
 import { SuppliersService } from '../../../../core/api/suppliers.service';
-import { NotificationService } from '../../../../core/services/notification';
+import { NotificationService } from '@virteex/shared/util-core-client';
 import { Supplier } from '../../../../core/models/supplier.model';
 
 @Component({

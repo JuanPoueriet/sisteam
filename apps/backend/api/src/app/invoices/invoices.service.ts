@@ -23,7 +23,7 @@ import * as path from 'path';
 import * as handlebars from 'handlebars';
 import { Organization } from '../organizations/entities/organization.entity';
 import { OrganizationSettings } from '../organizations/entities/organization-settings.entity';
-import { JournalEntriesService } from '../journal-entries/journal-entries.service';
+import { JournalEntriesService } from '@virteex/accounting/api/feature';
 import { NcfType } from '../compliance/entities/ncf-sequence.entity';
 import { ComplianceService } from '../compliance/compliance.service';
 import { DocumentSequencesService } from '../shared/document-sequences/document-sequences.service';

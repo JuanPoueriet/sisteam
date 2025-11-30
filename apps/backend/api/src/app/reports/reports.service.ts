@@ -3,12 +3,12 @@ import { Injectable, BadRequestException, NotFoundException } from '@nestjs/comm
 import { InjectRepository } from '@nestjs/typeorm';
 import { In, Repository, Between, DataSource } from 'typeorm';
 import { Invoice, InvoiceStatus } from '../invoices/entities/invoice.entity';
-import { JournalEntryLine } from '../journal-entries/entities/journal-entry-line.entity';
-import { Account } from '../chart-of-accounts/entities/account.entity';
-import { GeneralLedgerReportDto } from '../journal-entries/dto/general-ledger-report.dto';
-import { JournalReportDto } from '../journal-entries/dto/journal-report.dto';
-import { JournalEntryStatus } from '../journal-entries/entities/journal-entry.entity';
-import { Ledger } from '../accounting/entities/ledger.entity';
+import { JournalEntryLine } from '@virteex/accounting/api/domain';
+import { Account } from '@virteex/accounting/api/domain';
+import { GeneralLedgerReportDto } from '@virteex/accounting/shared/domain';
+import { JournalReportDto } from '@virteex/accounting/shared/domain';
+import { JournalEntryStatus } from '@virteex/accounting/api/domain';
+import { Ledger } from '@virteex/accounting/api/domain';
 import { CustomerPaymentLine } from '../customers/entities/customer-payment-line.entity';
 import { OrganizationSettings } from '../organizations/entities/organization-settings.entity';
 
