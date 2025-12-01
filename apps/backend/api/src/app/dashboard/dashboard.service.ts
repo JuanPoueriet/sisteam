@@ -2,7 +2,7 @@
 import { Injectable, Inject, BadRequestException, NotFoundException } from '@nestjs/common';
 import { CACHE_MANAGER } from '@nestjs/cache-manager';
 import * as cacheManager_1 from 'cache-manager';
-import { ChartOfAccountsService } from '../chart-of-accounts/chart-of-accounts.service';
+import { ChartOfAccountsService } from '@virteex/accounting/api/feature';
 import { InventoryService } from '../inventory/inventory.service';
 import { AccountType, AccountCategory } from '../chart-of-accounts/enums/account-enums';
 import { QuickRatioDto } from './dto/quick-ratio.dto';
@@ -14,7 +14,7 @@ import { LeverageDto } from './dto/leverage.dto';
 import { NetMarginDto } from './dto/net-margin.dto';
 import { EbitdaDto } from './dto/ebitda.dto';
 import { FcfDto } from './dto/fcf.dto';
-import { Ledger } from '../accounting/entities/ledger.entity';
+import { Ledger } from '@virteex/accounting/api/domain';
 import { DataSource, Repository } from 'typeorm';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Organization } from '../organizations/entities/organization.entity';

@@ -1,0 +1,23 @@
+
+import { IsString, IsNotEmpty, IsInt, Min, IsBoolean, IsArray, ValidateNested } from 'class-validator';
+import { Type } from 'class-transformer';
+
+export class CreateAccountSegmentDefinitionDto {
+  @IsString()
+  @IsNotEmpty()
+  name!: string;
+
+  @IsInt()
+  @Min(0)
+  length!: number;
+
+  @IsBoolean()
+  isRequired!: boolean;
+}
+
+export class ConfigureAccountSegmentsDto {
+    @IsArray()
+    @ValidateNested()
+    @Type(() => CreateAccountSegmentDefinitionDto)
+    segments: CreateAccountSegmentDefinitionDto[];
+}

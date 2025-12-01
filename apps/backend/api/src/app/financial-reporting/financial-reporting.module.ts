@@ -4,8 +4,8 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { FinancialReportingController } from './financial-reporting.controller';
 import { FinancialReportingService } from './financial-reporting.service';
 
-import { Account } from '../chart-of-accounts/entities/account.entity';
-import { JournalEntryLine } from '../journal-entries/entities/journal-entry-line.entity';
+import { Account } from '@virteex/accounting/api/domain';
+import { JournalEntryLine } from '@virteex/accounting/api/domain';
 import { OrganizationSettings } from '../organizations/entities/organization-settings.entity';
 import { Invoice } from '../invoices/entities/invoice.entity';
 import { MonthlyAccountBalance } from '../reporting/entities/monthly-account-balance.entity';

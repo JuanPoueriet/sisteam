@@ -1,5 +1,5 @@
 import { Controller, Get, Query, UseGuards } from '@nestjs/common';
-import { JwtAuthGuard } from '../auth/guards/jwt/jwt.guard';
+import { JwtAuthGuard } from '@virteex/shared/util-auth';
 import { AuditTrailService } from './audit.service';
 
 

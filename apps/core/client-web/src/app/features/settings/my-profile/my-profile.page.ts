@@ -22,7 +22,7 @@ import {
   Image,
 } from 'lucide-angular';
 import { AuthService } from '../../../core/services/auth';
-import { NotificationService } from '../../../core/services/notification';
+import { NotificationService } from '@virteex/shared/util-core-client';
 
 @Component({
   selector: 'app-my-profile-page',

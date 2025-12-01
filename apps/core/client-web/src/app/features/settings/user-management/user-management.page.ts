@@ -49,7 +49,7 @@ import {
   UserCircle2,
   LogOut,
 } from 'lucide-angular';
-import { NotificationService } from '../../../core/services/notification';
+import { NotificationService } from '@virteex/shared/util-core-client';
 import {
   InviteUserDto,
   UpdateUserDto,

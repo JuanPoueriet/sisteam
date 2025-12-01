@@ -1,8 +1,8 @@
 import { Controller, Post, Body, UseGuards } from '@nestjs/common';
 import { TreasuryService } from './treasury.service';
 import { CreateBankTransferDto } from './dto/create-bank-transfer.dto';
-import { JwtAuthGuard } from '../auth/guards/jwt/jwt.guard';
-import { CurrentUser } from '../auth/decorators/current-user.decorator';
+import { JwtAuthGuard } from '@virteex/shared/util-auth';
+import { CurrentUser } from '@virteex/shared/util-auth';
 import { User } from '../users/entities/user.entity/user.entity';
 
 @Controller('treasury')

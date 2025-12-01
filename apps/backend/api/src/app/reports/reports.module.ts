@@ -5,8 +5,8 @@ import { ReportsService } from './reports.service';
 import { InvoicesModule } from '../invoices/invoices.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { Invoice } from '../invoices/entities/invoice.entity';
-import { JournalEntryLine } from '../journal-entries/entities/journal-entry-line.entity';
-import { Account } from '../chart-of-accounts/entities/account.entity';
+import { JournalEntryLine } from '@virteex/accounting/api/domain';
+import { Account } from '@virteex/accounting/api/domain';
 import { Report } from './entities/report.entity';
 
 @Module({

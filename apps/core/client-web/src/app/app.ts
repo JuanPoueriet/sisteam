@@ -1,6 +1,6 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { ThemeService } from './core/services/theme';
+import { ThemeService } from '@virteex/shared/util-core-client';
 import { LanguageService } from './core/services/language';
 import { AuthService } from './core/services/auth';
 import { ModalService } from './shared/service/modal.service';

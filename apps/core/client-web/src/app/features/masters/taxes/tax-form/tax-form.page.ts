@@ -4,7 +4,7 @@ import { Router, RouterLink } from '@angular/router';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { LucideAngularModule, Save } from 'lucide-angular';
 import { TaxesService, CreateTaxDto, UpdateTaxDto } from '../../../../core/api/taxes.service';
-import { NotificationService } from '../../../../core/services/notification';
+import { NotificationService } from '@virteex/shared/util-core-client';
 import { TaxType } from '../../../../core/models/tax.model';
 
 @Component({

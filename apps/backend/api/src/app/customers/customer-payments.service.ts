@@ -6,11 +6,11 @@ import { CustomerPayment } from './entities/customer-payment.entity';
 import { CreateCustomerPaymentDto } from './dto/create-customer-payment.dto';
 import { Customer } from './entities/customer.entity';
 import { Invoice, InvoiceStatus } from '../invoices/entities/invoice.entity';
-import { JournalEntriesService } from '../journal-entries/journal-entries.service';
+import { JournalEntriesService } from '@virteex/accounting/api/feature';
 import { OrganizationSettings } from '../organizations/entities/organization-settings.entity';
-import { Journal } from '../journal-entries/entities/journal.entity';
-import { Ledger } from '../accounting/entities/ledger.entity';
-import { CreateJournalEntryDto } from '../journal-entries/dto/create-journal-entry.dto';
+import { Journal } from '@virteex/accounting/api/domain';
+import { Ledger } from '@virteex/accounting/api/domain';
+import { CreateJournalEntryDto } from '@virteex/accounting/shared/domain';
 
 @Injectable()
 export class CustomerPaymentsService {

@@ -4,7 +4,7 @@ import { Router, RouterLink } from '@angular/router';
 import { LucideAngularModule, PlusCircle, MoreHorizontal, AlertCircle, Search } from 'lucide-angular';
 // import { Product } from '../../../core/models/product.model';
 import { InventoryService } from '../../../core/api/inventory.service';
-import { NotificationService } from '../../../core/services/notification';
+import { NotificationService } from '@virteex/shared/util-core-client';
 import { HasPermissionDirective } from '../../../shared/directives/has-permission.directive';
 import { Product } from '../../../core/models/product.model';
 

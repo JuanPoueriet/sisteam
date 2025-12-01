@@ -22,7 +22,7 @@ import { UpdateUserDto } from './dto/update-user.dto';
 import { MailService } from '../mail/mail.service';
 import { RolesService } from '../roles/roles.service';
 import * as crypto from 'crypto';
-import { EventsGateway } from '../websockets/events.gateway';
+import { EventsGateway } from '@virteex/shared/api-websockets';
 
 @Injectable()
 export class UsersService {

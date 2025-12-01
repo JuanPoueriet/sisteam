@@ -1,10 +1,10 @@
 
 import { Module } from '@nestjs/common';
 import { HealthController } from './health.controller';
-import { ChartOfAccountsModule } from '../chart-of-accounts/chart-of-accounts.module';
+import { AccountingFeatureModule } from '@virteex/accounting/api/feature';
 
 @Module({
-  imports: [ChartOfAccountsModule],
+  imports: [AccountingFeatureModule],
   controllers: [HealthController],
 })
 export class HealthModule {}

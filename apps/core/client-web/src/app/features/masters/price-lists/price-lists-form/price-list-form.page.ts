@@ -6,7 +6,7 @@ import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } fr
 import { LucideAngularModule, Save, Plus, Trash2 } from 'lucide-angular';
 import { PriceListsService, CreatePriceListDto, UpdatePriceListDto } from '../../../../core/api/price-lists.service';
 import { InventoryService } from '../../../../core/api/inventory.service';
-import { NotificationService } from '../../../../core/services/notification';
+import { NotificationService } from '@virteex/shared/util-core-client';
 import { Product } from '../../../../core/models/product.model';
 import { PriceListItem, PriceListStatus } from '../../../../core/models/price-list.model'; // <-- Corregido el import
 

@@ -5,7 +5,7 @@ import { of, throwError } from 'rxjs';
 import { UserManagementPage } from './user-management.page';
 import { UsersService, InviteUserDto, UpdateUserDto } from '../../../core/api/users.service';
 import { RolesService, Role } from '../../../core/api/roles.service';
-import { NotificationService } from '../../../core/services/notification';
+import { NotificationService } from '@virteex/shared/util-core-client';
 import { WebSocketService } from '../../../core/services/websocket.service';
 import { AuthService } from '../../../core/services/auth';
 import { TranslateModule } from '@ngx-translate/core';

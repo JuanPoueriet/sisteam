@@ -4,7 +4,7 @@ import { Notification } from './entities/notification.entity';
 import { NotificationsController } from './notifications.controller';
 import { NotificationsService } from './notifications.service';
 import { PushNotificationsModule } from '../push-notifications/push-notifications.module';
-import { WebsocketsModule } from '../websockets/websockets.module';
+import { WebsocketsModule } from '@virteex/shared/api-websockets';
 import { PushSubscription } from '../push-notifications/entities/push-subscription.entity';
 
 @Module({
